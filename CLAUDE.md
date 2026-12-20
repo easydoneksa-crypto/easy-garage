@@ -17,3 +17,6 @@
 The upload keystore (`upload.jks`) or its password. Sign the AAB locally with jarsigner.
 
 `tools/extract_src.py` is the one-time script that rebuilt `src/` from the built pages (Nov 2026); keep it for reference.
+
+## Guide (fault guide + parts guide)
+Articles live in `src/guide/content/{ar,en}-{faults,parts}.md` (one file per language and section; each article starts with `=== slug | Title | Description | game hint`). Slugs must match across languages. Run `python3 src/guide/build_guide.py` to regenerate `guide/{ar,en}/` and `sitemap.xml`. `about.html` and `contact.html` are hand-written.
