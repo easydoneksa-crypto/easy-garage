@@ -1453,7 +1453,7 @@ document.addEventListener("pointermove",e=>{if(!kdrag)return;let a=Math.atan2(e.
  else{if(S.start){S.crank=false;S.start=false}if(n!==Math.min(2,S.key)||S.key===3)setKey(n)}});
 document.addEventListener("pointerup",()=>{if(!kdrag)return;const sv=document.querySelector(".ign");if(sv)sv.classList.remove("kdrag");kdrag=null;if(S.start){S.crank=false;S.start=false;S.key=2}setBlade(keyAngle());paintLive()});
 /* ---------- drawer ---------- */
-const TBAR=[["ip","⏲","{{T:k0485}}"],["mm","🔌","{{T:k0486}}"],["scan","📟","{{T:k0487}} OBD"],["fuel","⛽","{{T:k0488}}"],["jump","⚡",JT.tb],["wrB","🔧","{{T:k0489}}"],["wo","📋","{{T:k0490}}"],["wiring","🗺","{{T:k0491}}"],["inv","🧾","{{T:k0492}}"],["hint","💡","{{T:k0493}}"]];
+const TBAR=[["wo","📋","{{T:k0490}}"],["ip","⏲","{{T:k0485}}"],["scan","📟","{{T:k0487}} OBD"],["mm","🔌","{{T:k0486}}"],["wiring","🗺","{{T:k0491}}"],["fuel","⛽","{{T:k0488}}"],["jump","⚡",JT.tb],["wrB","🔧","{{T:k0489}}"],["inv","🧾","{{T:k0492}}"],["hint","💡","{{T:k0493}}"]];
 function renderTbar(){const tb=$("tbar");if(!tb)return;const cb=$("cbar")&&$("cbar").classList.contains("on");
  tb.innerHTML=TBAR.map(([k,i,l])=>k==="wrB"?`<button class="tb${cb?" on":""}" id="wrB" aria-label="${l}"><span>${i}</span><small>${l}</small></button>`:k==="hint"?`<button class="tb" data-act="hint" aria-label="${l}"><span>${i}</span><small>${l}</small></button>`:`<button class="tb${open.includes(k)?" on":""}" data-open="${k}" aria-label="${l}"><span>${i}</span><small>${l}</small></button>`).join("")}
 function renderDrawer(){renderTbar();const it=[["sec","{{T:k0494}}"],["help"],["map","🗺","{{T:k0495}}"],["hint","💡","{{T:k0496}}"],["fs","⛶","{{T:k0497}}"]];

@@ -1453,7 +1453,7 @@ document.addEventListener("pointermove",e=>{if(!kdrag)return;let a=Math.atan2(e.
  else{if(S.start){S.crank=false;S.start=false}if(n!==Math.min(2,S.key)||S.key===3)setKey(n)}});
 document.addEventListener("pointerup",()=>{if(!kdrag)return;const sv=document.querySelector(".ign");if(sv)sv.classList.remove("kdrag");kdrag=null;if(S.start){S.crank=false;S.start=false;S.key=2}setBlade(keyAngle());paintLive()});
 /* ---------- drawer ---------- */
-const TBAR=[["ip","⏲","メーター"],["mm","🔌","テスター"],["scan","📟","診断 OBD"],["fuel","⛽","燃圧"],["jump","⚡",JT.tb],["wrB","🔧","部品"],["wo","📋","作業指示書"],["wiring","🗺","配線図"],["inv","🧾","請求書"],["hint","💡","ヒント"]];
+const TBAR=[["wo","📋","作業指示書"],["ip","⏲","メーター"],["scan","📟","診断 OBD"],["mm","🔌","テスター"],["wiring","🗺","配線図"],["fuel","⛽","燃圧"],["jump","⚡",JT.tb],["wrB","🔧","部品"],["inv","🧾","請求書"],["hint","💡","ヒント"]];
 function renderTbar(){const tb=$("tbar");if(!tb)return;const cb=$("cbar")&&$("cbar").classList.contains("on");
  tb.innerHTML=TBAR.map(([k,i,l])=>k==="wrB"?`<button class="tb${cb?" on":""}" id="wrB" aria-label="${l}"><span>${i}</span><small>${l}</small></button>`:k==="hint"?`<button class="tb" data-act="hint" aria-label="${l}"><span>${i}</span><small>${l}</small></button>`:`<button class="tb${open.includes(k)?" on":""}" data-open="${k}" aria-label="${l}"><span>${i}</span><small>${l}</small></button>`).join("")}
 function renderDrawer(){renderTbar();const it=[["sec","ゲーム"],["help"],["map","🗺","ミッション"],["hint","💡","ヒント（広告）"],["fs","⛶","全画面"]];
