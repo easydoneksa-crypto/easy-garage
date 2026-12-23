@@ -1453,7 +1453,7 @@ document.addEventListener("pointermove",e=>{if(!kdrag)return;let a=Math.atan2(e.
  else{if(S.start){S.crank=false;S.start=false}if(n!==Math.min(2,S.key)||S.key===3)setKey(n)}});
 document.addEventListener("pointerup",()=>{if(!kdrag)return;const sv=document.querySelector(".ign");if(sv)sv.classList.remove("kdrag");kdrag=null;if(S.start){S.crank=false;S.start=false;S.key=2}setBlade(keyAngle());paintLive()});
 /* ---------- drawer ---------- */
-const TBAR=[["ip","⏲","Tablero"],["mm","🔌","Tester"],["scan","📟","Escáner OBD"],["fuel","⛽","Gasolina"],["jump","⚡",JT.tb],["wrB","🔧","Piezas"],["wo","📋","Orden de trabajo"],["wiring","🗺","Esquema"],["inv","🧾","Factura"],["hint","💡","Pista"]];
+const TBAR=[["wo","📋","Orden de trabajo"],["ip","⏲","Tablero"],["scan","📟","Escáner OBD"],["mm","🔌","Tester"],["wiring","🗺","Esquema"],["fuel","⛽","Gasolina"],["jump","⚡",JT.tb],["wrB","🔧","Piezas"],["inv","🧾","Factura"],["hint","💡","Pista"]];
 function renderTbar(){const tb=$("tbar");if(!tb)return;const cb=$("cbar")&&$("cbar").classList.contains("on");
  tb.innerHTML=TBAR.map(([k,i,l])=>k==="wrB"?`<button class="tb${cb?" on":""}" id="wrB" aria-label="${l}"><span>${i}</span><small>${l}</small></button>`:k==="hint"?`<button class="tb" data-act="hint" aria-label="${l}"><span>${i}</span><small>${l}</small></button>`:`<button class="tb${open.includes(k)?" on":""}" data-open="${k}" aria-label="${l}"><span>${i}</span><small>${l}</small></button>`).join("")}
 function renderDrawer(){renderTbar();const it=[["sec","Juego"],["help"],["map","🗺","Misiones"],["hint","💡","Pista (anuncio)"],["fs","⛶","Pantalla completa"]];
